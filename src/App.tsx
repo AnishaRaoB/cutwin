@@ -1,4 +1,7 @@
+'use client'
+
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import SignupCounter from './components/SignupCounter'
 
 type Route = '/' | '/upload' | '/review' | '/poster-preview' | '/drop'
 
@@ -21,6 +24,7 @@ function UploadIcon() {
 }
 
 function routeFromPath(): Route {
+  if (typeof window === 'undefined') return '/'
   const path = window.location.pathname as Route
   return steps.includes(path) ? path : '/'
 }
@@ -72,7 +76,7 @@ function Landing({ go }: { go: (route: Route) => void }) {
     <main className="screen landing">
       <BrandHeader onHome={() => go('/')} />
       <div className="status-pill">
-        <span className="pulse-dot" /> 418 LIONS &amp; BEARS IN THE POOL · LOCKS JAN 18 AT 8 PM
+        <span className="pulse-dot" /> <SignupCounter />
       </div>
       <section className="hero">
         <p className="kicker">CAMPUS FRIENDSHIP, MINUS THE SMALL TALK</p>
