@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import SignupCounter from './components/SignupCounter'
+import { createClient } from './lib/supabase'
 
 type Route = '/' | '/upload' | '/review' | '/poster-preview' | '/drop'
 
@@ -34,14 +35,16 @@ function Button({
   onClick,
   secondary = false,
   className = '',
+  disabled = false,
 }: {
   children: ReactNode
   onClick?: () => void
   secondary?: boolean
   className?: string
+  disabled?: boolean
 }) {
   return (
-    <button className={`button ${secondary ? 'button--secondary' : ''} ${className}`} onClick={onClick}>
+    <button className={`button ${secondary ? 'button--secondary' : ''} ${className}`} onClick={onClick} disabled={disabled}>
       <span>{children}</span>
       {!secondary && <ArrowIcon />}
     </button>
@@ -62,14 +65,84 @@ function BrandHeader({ onHome }: { onHome: () => void }) {
 function Landing({ go }: { go: (route: Route) => void }) {
   const [sent, setSent] = useState(false)
   const [email, setEmail] = useState('')
-  const [digits, setDigits] = useState(['4', '8', '2', '9', '1', '0'])
+  const [digits, setDigits] = useState(['', '', '', '', '', ''])
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
   const digitRefs = useRef<Array<HTMLInputElement | null>>([])
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('authError')) {
+      setMessage('That sign-in link expired or was already used. Request a new one.')
+      window.history.replaceState({}, '', '/')
+    }
+  }, [])
 
   const updateDigit = (value: string, index: number) => {
     const next = [...digits]
-    next[index] = value.slice(-1)
+    const entered = value.replace(/\D/g, '').slice(-1)
+    next[index] = entered
     setDigits(next)
-    if (value && index < 5) digitRefs.current[index + 1]?.focus()
+    if (entered && index < 5) digitRefs.current[index + 1]?.focus()
+  }
+
+  const sendCode = async () => {
+    const normalizedEmail = email.trim().toLowerCase()
+    if (!/^[^\s@]+@(?:columbia|barnard)\.edu$/.test(normalizedEmail)) {
+      setMessage('Use a valid @columbia.edu or @barnard.edu email address.')
+      return
+    }
+
+    setBusy(true)
+    setMessage('')
+    try {
+      const { error } = await createClient().auth.signInWithOtp({
+        email: normalizedEmail,
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+      })
+      if (error) throw error
+      setEmail(normalizedEmail)
+      setDigits(['', '', '', '', '', ''])
+      setSent(true)
+    } catch (error) {
+      const errorText = error instanceof Error ? error.message : ''
+      setMessage(/rate limit|too many requests/i.test(errorText)
+        ? 'Supabase temporarily limited sign-in emails after several requests. Check your inbox for the latest link, and wait before requesting another.'
+        : errorText || 'Could not send a sign-in code. Try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const verifyCode = async () => {
+    const token = digits.join('')
+    if (!/^\d{6}$/.test(token)) {
+      setMessage('Enter the six-digit code from your email.')
+      return
+    }
+
+    setBusy(true)
+    setMessage('')
+    try {
+      const supabase = createClient()
+      const { data, error } = await supabase.auth.verifyOtp({ email, token, type: 'email' })
+      if (error) throw error
+      if (!data.user) throw new Error('We could not verify your account. Request a new code.')
+
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('id')
+        .eq('id', data.user.id)
+        .maybeSingle()
+      if (profileError) throw profileError
+
+      if (profile) window.location.assign('/locked-in')
+      else window.location.assign('/upload')
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'That code could not be verified. Try again.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -103,7 +176,7 @@ function Landing({ go }: { go: (route: Route) => void }) {
               onChange={(event) => setEmail(event.target.value)}
               placeholder="uni@columbia.edu or uni@barnard.edu"
             />
-            <Button onClick={() => setSent(true)}>Send the Code</Button>
+            <Button onClick={() => void sendCode()}>{busy ? 'Sending…' : 'Send the Code'}</Button>
             <p className="microcopy">Strictly CC, Barnard, SEAS, GS &amp; Grad. Zero passwords, zero spam.</p>
           </>
         ) : (
@@ -121,10 +194,12 @@ function Landing({ go }: { go: (route: Route) => void }) {
                 />
               ))}
             </div>
-            <Button onClick={() => go('/upload')}>I’m In</Button>
-            <button className="text-link" onClick={() => setSent(false)}>Use a different email</button>
+            <p className="microcopy">Enter the 6-digit code, or open the sign-in link from your email to continue.</p>
+            <Button onClick={() => void verifyCode()}>{busy ? 'Checking…' : 'Verify Code'}</Button>
+            <button className="text-link" onClick={() => { setSent(false); setMessage('') }}>Use a different email</button>
           </div>
         )}
+        {message && <p className="form-message" role="alert">{message}</p>}
       </section>
       <p className="bottom-note">MADE FOR THE 1 TRAIN’S MOST INTERESTING PASSENGERS.</p>
     </main>

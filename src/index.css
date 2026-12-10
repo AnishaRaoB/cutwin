@@ -63,6 +63,23 @@
     min-height: 82px;
     resize: vertical;
   }
+
+  select {
+    width: 100%;
+    border: 1.5px solid var(--ink);
+    border-radius: 0;
+    background: var(--white);
+    color: var(--ink);
+    padding: 13px 14px;
+    font-size: 14px;
+  }
+
+  input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    accent-color: var(--deep-blue);
+  }
 }
 
 .app-shell {
@@ -270,6 +287,48 @@ h1 em, h2 em {
   text-align: center;
   font-size: 9.5px;
   line-height: 1.5;
+}
+
+.form-message {
+  margin: 12px 0 0;
+  color: #9b2c24;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.onboarding-form {
+  padding: 18px;
+}
+
+.onboarding-form .field-label {
+  margin-top: 18px;
+}
+
+.onboarding-form > .field-label:first-child {
+  margin-top: 0;
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 20px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.consent-row input {
+  margin-top: 1px;
+}
+
+.onboarding-form button:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
 }
 
 .otp-row {
@@ -492,6 +551,33 @@ h1 em, h2 em {
 .data-row {
   padding: 11px 0;
   border-top: 1px solid #d8d4cc;
+}
+
+.saved-profile {
+  margin-bottom: 24px;
+}
+
+.profile-receipt {
+  margin: 0;
+  border-top: 1px solid #d8d4cc;
+}
+
+.profile-receipt > div {
+  padding: 10px 0;
+  border-bottom: 1px solid #d8d4cc;
+}
+
+.profile-receipt dt {
+  color: var(--gray);
+  font: 700 8.5px/1.4 'Space Mono', monospace;
+  text-transform: uppercase;
+}
+
+.profile-receipt dd {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .data-row .field-label {
