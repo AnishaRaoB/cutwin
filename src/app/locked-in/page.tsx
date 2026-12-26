@@ -37,7 +37,7 @@ export default async function LockedInPage() {
         <section className="page-intro">
           <p className="kicker">PROFILE SUBMITTED</p>
           <h1>You’re <em>locked in.</em></h1>
-          <p>Your profile is saved. This friends-only prototype collects profiles; matching and match reveals are not live yet.</p>
+          <p>CU on Tuesday, January 19th!</p>
         </section>
         <section className="taste-card saved-profile">
           <div className="category-tag mint">YOUR PROFILE</div>
