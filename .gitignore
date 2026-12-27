@@ -4,6 +4,7 @@ dist/
 build/
 .cache/
 .env*
+.build-notes.local.md
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo

@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import SignupCounter from './components/SignupCounter'
+import { createClient } from './lib/supabase'
 
 type Route = '/' | '/upload' | '/review' | '/poster-preview' | '/drop'
 
@@ -34,14 +35,16 @@ function Button({
   onClick,
   secondary = false,
   className = '',
+  disabled = false,
 }: {
   children: ReactNode
   onClick?: () => void
   secondary?: boolean
   className?: string
+  disabled?: boolean
 }) {
   return (
-    <button className={`button ${secondary ? 'button--secondary' : ''} ${className}`} onClick={onClick}>
+    <button className={`button ${secondary ? 'button--secondary' : ''} ${className}`} onClick={onClick} disabled={disabled}>
       <span>{children}</span>
       {!secondary && <ArrowIcon />}
     </button>
@@ -62,14 +65,42 @@ function BrandHeader({ onHome }: { onHome: () => void }) {
 function Landing({ go }: { go: (route: Route) => void }) {
   const [sent, setSent] = useState(false)
   const [email, setEmail] = useState('')
-  const [digits, setDigits] = useState(['4', '8', '2', '9', '1', '0'])
-  const digitRefs = useRef<Array<HTMLInputElement | null>>([])
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
 
-  const updateDigit = (value: string, index: number) => {
-    const next = [...digits]
-    next[index] = value.slice(-1)
-    setDigits(next)
-    if (value && index < 5) digitRefs.current[index + 1]?.focus()
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('authError')) {
+      setMessage('That sign-in link expired or was already used. Request a new one.')
+      window.history.replaceState({}, '', '/')
+    }
+  }, [])
+
+  const sendSignInLink = async () => {
+    const normalizedEmail = email.trim().toLowerCase()
+    if (!/^[^\s@]+@(?:columbia|barnard)\.edu$/.test(normalizedEmail)) {
+      setMessage('Use a valid @columbia.edu or @barnard.edu email address.')
+      return
+    }
+
+    setBusy(true)
+    setMessage('')
+    try {
+      const { error } = await createClient().auth.signInWithOtp({
+        email: normalizedEmail,
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+      })
+      if (error) throw error
+      setEmail(normalizedEmail)
+      setSent(true)
+    } catch (error) {
+      const errorText = error instanceof Error ? error.message : ''
+      setMessage(/rate limit|too many requests/i.test(errorText)
+        ? 'Supabase temporarily limited sign-in emails after several requests. Check your inbox for the latest link, and wait before requesting another.'
+        : errorText || 'Could not send a sign-in link. Try again.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -88,7 +119,7 @@ function Landing({ go }: { go: (route: Route) => void }) {
       <div className="step-strip" aria-label="How it works">
         <span><b>01.</b> VERIFY .EDU</span><i>→</i>
         <span><b>02.</b> DROP RECAPS</span><i>→</i>
-        <span><b>03.</b> MEET JAN 19</span>
+        <span><b>03.</b> MEET TUE, JAN 19</span>
       </div>
       <section className="paper-card checkin-card">
         <div className="tape">CAMPUS CHECK-IN</div>
@@ -103,28 +134,18 @@ function Landing({ go }: { go: (route: Route) => void }) {
               onChange={(event) => setEmail(event.target.value)}
               placeholder="uni@columbia.edu or uni@barnard.edu"
             />
-            <Button onClick={() => setSent(true)}>Send the Code</Button>
+            <Button disabled={busy} onClick={() => void sendSignInLink()}>{busy ? 'Sending…' : 'Email Me a Sign-In Link'}</Button>
             <p className="microcopy">Strictly CC, Barnard, SEAS, GS &amp; Grad. Zero passwords, zero spam.</p>
           </>
         ) : (
           <div className="otp-panel">
-            <p className="field-label">CHECK YOUR LIONMAIL / BARNARD INBOX</p>
-            <div className="otp-row">
-              {digits.map((digit, index) => (
-                <input
-                  key={index}
-                  ref={(el) => { digitRefs.current[index] = el }}
-                  aria-label={`Code digit ${index + 1}`}
-                  inputMode="numeric"
-                  value={digit}
-                  onChange={(event) => updateDigit(event.target.value, index)}
-                />
-              ))}
-            </div>
-            <Button onClick={() => go('/upload')}>I’m In</Button>
-            <button className="text-link" onClick={() => setSent(false)}>Use a different email</button>
+            <p className="field-label">CHECK YOUR INBOX</p>
+            <p>We sent a sign-in link to <strong>{email}</strong>.</p>
+            <p className="microcopy">Click the sign-in link in your email and you&apos;ll be redirected back to CU Twin automatically. No code to enter.</p>
+            <button className="text-link" onClick={() => { setSent(false); setMessage('') }}>Use a different email</button>
           </div>
         )}
+        {message && <p className="form-message" role="alert">{message}</p>}
       </section>
       <p className="bottom-note">MADE FOR THE 1 TRAIN’S MOST INTERESTING PASSENGERS.</p>
     </main>
@@ -270,7 +291,7 @@ function Review({ go }: { go: (route: Route) => void }) {
       <section className="page-intro">
         <p className="kicker">STEP 2 OF 2 · FINAL CHECK</p>
         <h1>Did we read<br /><em>you right?</em></h1>
-        <p>Last chance to fix any typos before you’re locked in. Your sound does most of the heavy lifting on Jan 19.</p>
+        <p>Last chance to fix any typos before you’re locked in. Your sound does most of the heavy lifting on Tuesday, January 19th.</p>
       </section>
       <div className="taste-stack">
         <TasteCard tag="01 · REQUIRED" tone="mint" title="Your Sound">
@@ -324,12 +345,12 @@ function Review({ go }: { go: (route: Route) => void }) {
             {['☕ Iced Coffee / Matcha', '📚 Butler 301', '🍕 Koronet Slice', '🌳 Riverside Walk'].map((item) => <button key={item} onClick={() => setMove(item)} className={`choice ${move === item ? 'selected' : ''}`}>{item}</button>)}
           </DataRow>
         </TasteCard>
-        <TasteCard tag="05 · SEALED" tone="yellow" title="If You Match on Jan 19">
+        <TasteCard tag="05 · SEALED" tone="yellow" title="If You Match on Tue, Jan 19">
           <label className="field-label" htmlFor="handle">WHERE CAN YOUR TWIN REACH YOU?</label>
           <input id="handle" placeholder="@yourhandle (IG or phone)" />
           <label className="field-label" htmlFor="note">LEAVE A NOTE FOR THEM (OPTIONAL)</label>
           <textarea id="note" placeholder="“we need to talk about that song”" />
-          <p className="privacy-note">Sealed in the vault until Tuesday, Jan 19—only your one twin ever sees this.</p>
+          <p className="privacy-note">Sealed in the vault until Tuesday, January 19th—only your one twin ever sees this.</p>
         </TasteCard>
       </div>
       <Button className="review-submit" onClick={() => go('/poster-preview')}>Lock Me In &amp; Make My Poster</Button>
@@ -340,7 +361,7 @@ function Review({ go }: { go: (route: Route) => void }) {
 function StoryPoster({ miniature = false }: { miniature?: boolean }) {
   return (
     <div className={`story-poster ${miniature ? 'story-poster--mini' : ''}`}>
-      <div className="story-ticket">MORNINGSIDE HEIGHTS · JAN 19 DROP</div>
+      <div className="story-ticket">MORNINGSIDE HEIGHTS · TUE, JAN 19 DROP</div>
       <div className="poster-content">
         <p className="poster-kicker">CAMPUS-WIDE SEARCH NOTICE · NO. 0119</p>
         <h2>Have you seen<br />my <em>CU Twin?</em></h2>
@@ -385,7 +406,7 @@ function PosterPreview({ go }: { go: (route: Route) => void }) {
       <BrandHeader onHome={() => go('/')} />
       <section className="page-intro preview-intro">
         <p className="kicker">YOU’RE OFFICIALLY IN</p>
-        <h1>You’re in the<br /><em>Jan 19 pool.</em> <span aria-hidden="true">🎉</span></h1>
+        <h1>You’re in the<br /><em>Tuesday, Jan 19 pool.</em> <span aria-hidden="true">🎉</span></h1>
         <p>Post your flyer on your IG Story so your campus twin actually signs up before Jan 18.</p>
       </section>
       <div className="poster-stage">
@@ -405,7 +426,7 @@ function MatchDrop({ go }: { go: (route: Route) => void }) {
   return (
     <main className="screen drop-screen">
       <BrandHeader onHome={() => go('/')} />
-      <div className="drop-ticket"><span>JAN 19 DROP</span><span>IT’S OFFICIAL · 10:00 AM</span></div>
+      <div className="drop-ticket"><span>TUE, JAN 19 DROP</span><span>IT’S OFFICIAL · 10:00 AM</span></div>
       <section className="match-hero">
         <p className="kicker">ONE PERSON. UNCANNY OVERLAP.</p>
         <h1>See you, twin.<br /><em>(96% Match)</em></h1>
