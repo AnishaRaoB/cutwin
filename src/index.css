@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 @import 'tailwindcss';
 
 :root {
@@ -25,7 +24,7 @@
     min-width: 320px;
     min-height: 100vh;
     color: var(--ink);
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
     background:
       linear-gradient(90deg, rgba(18,18,18,.035) 1px, transparent 1px),
       #d7d2c7;
@@ -120,12 +119,12 @@
   border: 0;
   background: transparent;
   padding: 0;
-  font: 700 16px/1 'Space Mono', monospace;
+  font: 700 16px/1 var(--font-space-mono), monospace;
   letter-spacing: -.07em;
 }
 
 .edition, .kicker, .field-label, .bottom-note {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-space-mono), monospace;
   font-size: 10px;
   line-height: 1.4;
   letter-spacing: .07em;
@@ -144,7 +143,7 @@
   border: 1.5px solid var(--ink);
   background: var(--white);
   padding: 8px 9px;
-  font: 700 8.5px/1.35 'Space Mono', monospace;
+  font: 700 8.5px/1.35 var(--font-space-mono), monospace;
   letter-spacing: .025em;
   box-shadow: 2px 2px 0 var(--ink);
 }
@@ -170,7 +169,7 @@
 
 .hero h1, .page-intro h1, .match-hero h1 {
   margin: 0;
-  font: 400 46px/.9 'Instrument Serif', serif;
+  font: 400 46px/.9 var(--font-instrument-serif), serif;
   letter-spacing: -.035em;
 }
 
@@ -193,7 +192,7 @@ h1 em, h2 em {
   align-items: center;
   color: var(--white);
   background: var(--ink);
-  font: 400 8.5px/1 'Space Mono', monospace;
+  font: 400 8.5px/1 var(--font-space-mono), monospace;
   letter-spacing: .03em;
 }
 
@@ -224,14 +223,14 @@ h1 em, h2 em {
   transform: translate(-50%, -50%) rotate(-1.5deg);
   padding: 7px 14px;
   background: var(--blue);
-  font: 700 9px/1 'Space Mono', monospace;
+  font: 700 9px/1 var(--font-space-mono), monospace;
   letter-spacing: .08em;
   white-space: nowrap;
 }
 
 .checkin-card h2, .taste-card h2, .connection-card h2 {
   margin: 0 0 22px;
-  font: 400 28px/1 'Instrument Serif', serif;
+  font: 400 28px/1 var(--font-instrument-serif), serif;
   letter-spacing: -.02em;
 }
 
@@ -343,7 +342,7 @@ h1 em, h2 em {
   min-width: 0;
   padding: 0;
   text-align: center;
-  font: 700 17px/1 'Space Mono', monospace;
+  font: 700 17px/1 var(--font-space-mono), monospace;
 }
 
 .text-link, .under-link {
@@ -398,7 +397,7 @@ h1 em, h2 em {
   padding: 6px 9px;
   border: 1.5px solid var(--ink);
   background: var(--mint);
-  font: 700 9px/1 'Space Mono', monospace;
+  font: 700 9px/1 var(--font-space-mono), monospace;
   letter-spacing: .06em;
 }
 
@@ -483,7 +482,7 @@ h1 em, h2 em {
   align-items: center;
   gap: 8px;
   color: var(--gray);
-  font: 400 8px/1 'Space Mono', monospace;
+  font: 400 8px/1 var(--font-space-mono), monospace;
 }
 
 .or-rule::before, .or-rule::after {
@@ -516,7 +515,7 @@ h1 em, h2 em {
   margin-top: 8px;
   color: var(--gray);
   text-align: center;
-  font: 400 8px/1 'Space Mono', monospace;
+  font: 400 8px/1 var(--font-space-mono), monospace;
 }
 
 .review-screen {
@@ -569,7 +568,7 @@ h1 em, h2 em {
 
 .profile-receipt dt {
   color: var(--gray);
-  font: 700 8.5px/1.4 'Space Mono', monospace;
+  font: 700 8.5px/1.4 var(--font-space-mono), monospace;
   text-transform: uppercase;
 }
 
@@ -604,7 +603,7 @@ h1 em, h2 em {
   display: block;
   margin-bottom: 6px;
   color: var(--gray);
-  font: 700 7.5px/1.2 'Space Mono', monospace;
+  font: 700 7.5px/1.2 var(--font-space-mono), monospace;
   letter-spacing: .04em;
 }
 
@@ -650,7 +649,7 @@ h1 em, h2 em {
 
 .receipt-number {
   color: var(--gray);
-  font: 700 9px/1.4 'Space Mono', monospace;
+  font: 700 9px/1.4 var(--font-space-mono), monospace;
 }
 
 .receipt-value {
@@ -688,7 +687,7 @@ h1 em, h2 em {
 
 .join-word {
   color: var(--gray);
-  font: 400 9px/1 'Space Mono', monospace;
+  font: 400 9px/1 var(--font-space-mono), monospace;
 }
 
 .choice {
@@ -775,7 +774,7 @@ h1 em, h2 em {
   color: var(--white);
   background: var(--ink);
   text-align: center;
-  font: 700 2.05cqw/1 'Space Mono', monospace;
+  font: 700 2.05cqw/1 var(--font-space-mono), monospace;
   letter-spacing: .08em;
 }
 
@@ -785,13 +784,13 @@ h1 em, h2 em {
 
 .poster-kicker {
   margin: 0 0 3%;
-  font: 700 1.85cqw/1 'Space Mono', monospace;
+  font: 700 1.85cqw/1 var(--font-space-mono), monospace;
   letter-spacing: .05em;
 }
 
 .poster-content h2 {
   margin: 0 0 4%;
-  font: 400 8.2cqw/.86 'Instrument Serif', serif;
+  font: 400 8.2cqw/.86 var(--font-instrument-serif), serif;
   letter-spacing: -.035em;
 }
 
@@ -800,7 +799,7 @@ h1 em, h2 em {
   padding: 2.2% 3%;
   background: var(--deep-blue);
   color: var(--white);
-  font: 700 1.8cqw/1.25 'Space Mono', monospace;
+  font: 700 1.8cqw/1.25 var(--font-space-mono), monospace;
 }
 
 .receipt {
@@ -823,7 +822,7 @@ h1 em, h2 em {
 }
 
 .receipt span {
-  font: 700 1.72cqw/1.4 'Space Mono', monospace;
+  font: 700 1.72cqw/1.4 var(--font-space-mono), monospace;
 }
 
 .receipt b {
@@ -840,7 +839,7 @@ h1 em, h2 em {
 .poster-note {
   margin: 4.8% 0;
   text-align: center;
-  font: 700 1.62cqw/1.4 'Space Mono', monospace;
+  font: 700 1.62cqw/1.4 var(--font-space-mono), monospace;
 }
 
 .tearoff {
@@ -864,7 +863,7 @@ h1 em, h2 em {
 }
 
 .tearoff span {
-  font: 700 1.9cqw/1 'Space Mono', monospace;
+  font: 700 1.9cqw/1 var(--font-space-mono), monospace;
 }
 
 .tearoff strong {
@@ -892,7 +891,7 @@ h1 em, h2 em {
   justify-content: space-between;
   color: var(--white);
   background: var(--ink);
-  font: 700 9px/1 'Space Mono', monospace;
+  font: 700 9px/1 var(--font-space-mono), monospace;
 }
 
 .drop-ticket span:last-child {
@@ -914,7 +913,7 @@ h1 em, h2 em {
   padding: 8px 12px;
   background: var(--deep-blue);
   color: var(--white);
-  font: 700 10px/1 'Space Mono', monospace;
+  font: 700 10px/1 var(--font-space-mono), monospace;
   box-shadow: 3px 3px 0 var(--blue);
 }
 
@@ -932,7 +931,7 @@ h1 em, h2 em {
   right: 10px;
   top: 9px;
   color: var(--gray);
-  font: 400 7.5px/1 'Space Mono', monospace;
+  font: 400 7.5px/1 var(--font-space-mono), monospace;
 }
 
 .connection-row {
@@ -945,7 +944,7 @@ h1 em, h2 em {
 
 .connection-row > span {
   color: var(--deep-blue);
-  font: 700 9px/1.5 'Space Mono', monospace;
+  font: 700 9px/1.5 var(--font-space-mono), monospace;
 }
 
 .connection-row p {
@@ -976,13 +975,13 @@ h1 em, h2 em {
 }
 
 .sticky-note > span, .sticky-note > i {
-  font: 700 8.5px/1 'Space Mono', monospace;
+  font: 700 8.5px/1 var(--font-space-mono), monospace;
   letter-spacing: .05em;
 }
 
 .sticky-note blockquote {
   margin: 14px 0 15px;
-  font: 400 22px/1.1 'Instrument Serif', serif;
+  font: 400 22px/1.1 var(--font-instrument-serif), serif;
 }
 
 .sticky-note > i {
@@ -1000,7 +999,7 @@ h1 em, h2 em {
 
 .handoff-card h2 {
   margin: 4px 0 16px;
-  font: 400 34px/1 'Instrument Serif', serif;
+  font: 400 34px/1 var(--font-instrument-serif), serif;
 }
 
 .handoff-card .button--secondary {

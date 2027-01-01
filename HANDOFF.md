@@ -5,6 +5,7 @@
 ### Application
 
 - The landing page requests a Supabase sign-in link using `signInWithOtp`; it no longer asks users to type an emailed code. The success state says the link returns them to CU Twin.
+- The app's three display fonts use Next.js self-hosting instead of a runtime Google Fonts CSS import, avoiding an external font stylesheet delaying the page's styles.
 - `src/app/auth/callback/route.ts` exchanges Supabase's callback code for a session, then sends users with a profile to `/locked-in` and new users to `/upload`.
 - `src/app/auth/confirm/route.ts` verifies `token_hash` links for the supported `signup` and `magiclink` types, then applies the same profile-based destination.
 - The locked-in message is “CU on Tuesday, January 19th!” Drop-date copy was updated throughout `src/App.tsx`. Jan 18 signup deadlines were intentionally left alone.

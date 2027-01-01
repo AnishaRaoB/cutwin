@@ -141,7 +141,7 @@ function Landing({ go }: { go: (route: Route) => void }) {
           <div className="otp-panel">
             <p className="field-label">CHECK YOUR INBOX</p>
             <p>We sent a sign-in link to <strong>{email}</strong>.</p>
-            <p className="microcopy">Click the sign-in link in your email and you&apos;ll be redirected back to CU Twin automatically. No code to enter.</p>
+            <p className="microcopy">Open the sign-in link in the same browser you used to open CU Twin. You&apos;ll be redirected back automatically—no code to enter.</p>
             <button className="text-link" onClick={() => { setSent(false); setMessage('') }}>Use a different email</button>
           </div>
         )}
@@ -231,7 +231,7 @@ function Upload({ go }: { go: (route: Route) => void }) {
       </div>
       <div className="sticky-action">
         <Button onClick={() => go('/review')}>Scan My Taste</Button>
-        <span>LOCAL SCAN · IMAGES AUTO-DELETE</span>
+        <span>PROFILE DETAILS SAVED · ORIGINAL IMAGES NOT STORED BY CUTWIN</span>
       </div>
     </main>
   )

@@ -9,7 +9,6 @@ const maxTotalBytes = 4 * 1024 * 1024
 export default function UploadForm() {
   const router = useRouter()
   const [files, setFiles] = useState<File[]>([])
-  const [consented, setConsented] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
 
@@ -33,7 +32,7 @@ export default function UploadForm() {
 
   const parseScreenshots = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!files.length || !consented || busy) return
+    if (!files.length || busy) return
 
     setBusy(true)
     setMessage('')
@@ -68,12 +67,9 @@ export default function UploadForm() {
         <label className="field-label" htmlFor="screenshots">SCREENSHOTS · PNG, JPEG, WEBP · UP TO 4 MB TOTAL</label>
         <input id="screenshots" type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={chooseFiles} />
         <p className="upload-subtext">{files.length ? `${files.length} screenshot${files.length === 1 ? '' : 's'} selected` : 'Select up to five screenshots at once.'}</p>
-        <label className="consent-row">
-          <input type="checkbox" checked={consented} onChange={(event) => setConsented(event.target.checked)} />
-          <span>I agree to send these images to Gemini for parsing. CU Twin saves the parsed details, not the image files.</span>
-        </label>
+        <p className="upload-subtext">Screenshots are sent for processing to create your profile. CU Twin saves the profile details, not the original image files.</p>
         {message && <p className="form-message" role="alert">{message}</p>}
-        <button className="button" type="submit" disabled={!files.length || !consented || busy}>
+        <button className="button" type="submit" disabled={!files.length || busy}>
           <span>{busy ? 'Reading screenshots…' : 'Scan My Taste'}</span><span aria-hidden="true">→</span>
         </button>
       </form>
