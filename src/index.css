@@ -136,28 +136,6 @@
   color: var(--gray);
 }
 
-.status-pill {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  border: 1.5px solid var(--ink);
-  background: var(--white);
-  padding: 8px 9px;
-  font: 700 8.5px/1.35 var(--font-space-mono), monospace;
-  letter-spacing: .025em;
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.pulse-dot {
-  width: 7px;
-  height: 7px;
-  margin-top: 2px;
-  border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 0 0 0 3px rgba(117,178,221,.28);
-  flex: 0 0 auto;
-}
-
 .hero {
   padding: 39px 0 30px;
 }

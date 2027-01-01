@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState, type ReactNode } from 'react'
-import SignupCounter from './components/SignupCounter'
 import { createClient } from './lib/supabase'
 
 type Route = '/' | '/upload' | '/review' | '/poster-preview' | '/drop'
@@ -106,9 +105,6 @@ function Landing({ go }: { go: (route: Route) => void }) {
   return (
     <main className="screen landing">
       <BrandHeader onHome={() => go('/')} />
-      <div className="status-pill">
-        <span className="pulse-dot" /> <SignupCounter />
-      </div>
       <section className="hero">
         <p className="kicker">NEW YEAR, NEW FRIEND!</p>
         <h1>CU TWIN —<br /><em>See you, twin.</em></h1>
