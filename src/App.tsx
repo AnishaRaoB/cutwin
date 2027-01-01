@@ -110,10 +110,10 @@ function Landing({ go }: { go: (route: Route) => void }) {
         <span className="pulse-dot" /> <SignupCounter />
       </div>
       <section className="hero">
-        <p className="kicker">CAMPUS FRIENDSHIP, MINUS THE SMALL TALK</p>
+        <p className="kicker">NEW YEAR, NEW FRIEND!</p>
         <h1>CU TWIN —<br /><em>See you, twin.</em></h1>
         <p className="hero-copy">
-          Spotify said your audio twin is a 42-year-old Taurus in Toronto. We’re finding your actual twin in Morningside Heights.
+          Spotify said your audio twin is a 42-year-old Taurus in Toronto. We’ll help you find your twin in Morningside Heights.
         </p>
       </section>
       <div className="step-strip" aria-label="How it works">
